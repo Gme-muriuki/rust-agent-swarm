@@ -1,0 +1,179 @@
+# =============================================================================
+# RustAgentSwarm — .gitignore
+# Rust workspace + Tokio + Docker + openraft + sled + MCP bridge
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Rust / Cargo
+# -----------------------------------------------------------------------------
+/target                
+**/*.rs.bk                      # rustfmt backup files
+*.pdb                           # Windows debug symbols
+
+# Cargo lock — keep this for binaries (swarm-coordinator), ignore for libs
+# Cargo.lock                    # uncomment if you want to ignore it
+
+# Incremental compilation state
+**/.incremental/
+
+# Criterion benchmark output
+criterion/
+
+# Coverage reports
+tarpaulin-report.html
+tarpaulin-report.json
+lcov.info
+coverage/
+
+# Flamegraphs (generated, not source)
+*.svg
+perf.data
+perf.data.old
+flamegraph.svg
+
+# -----------------------------------------------------------------------------
+# sled (embedded database — Raft log persistence)
+# -----------------------------------------------------------------------------
+# sled creates a directory per node; never commit live database state
+data/
+node-*/
+raft-data/
+*.sled/
+db/
+
+# -----------------------------------------------------------------------------
+# openraft / Raft node state
+# -----------------------------------------------------------------------------
+raft-state/
+snapshots/
+*.snapshot
+
+# -----------------------------------------------------------------------------
+# Docker / Compose
+# -----------------------------------------------------------------------------
+# Don't commit ephemeral container data or override files
+docker-compose.override.yml
+.docker/
+volumes/
+
+# -----------------------------------------------------------------------------
+# Environment & Secrets
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example                   # keep the example template
+*.pem
+*.key
+*.cert
+*.crt
+secrets/
+config/local.*                  # local-only config overrides
+
+# API keys — never commit these
+*api_key*
+*api-key*
+*secret*
+!*secret*.example
+
+# -----------------------------------------------------------------------------
+# MCP Bridge / LLM credentials
+# -----------------------------------------------------------------------------
+claude.json
+ollama-config.json
+mcp-credentials.*
+
+# -----------------------------------------------------------------------------
+# Benchmarks output (generated artifacts, not source)
+# -----------------------------------------------------------------------------
+bench-results/
+*.bench
+criterion/
+
+# -----------------------------------------------------------------------------
+# Logs & Traces
+# -----------------------------------------------------------------------------
+*.log
+logs/
+trace/
+tracing-output/
+*.ndjson                        # JSON log dumps
+
+# -----------------------------------------------------------------------------
+# IDE & Editor
+# -----------------------------------------------------------------------------
+
+# VS Code
+.vscode/
+!.vscode/extensions.json        # keep recommended extensions list
+
+# JetBrains (RustRover, CLion, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+Session.vim
+
+# Emacs
+*#
+.\#*
+.dir-locals.el
+
+# Helix
+.helix/
+
+# Zed
+.zed/
+
+# -----------------------------------------------------------------------------
+# OS-generated files
+# -----------------------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+.fuse_hidden*
+.nfs*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------------------------------
+# Chaos testing artifacts
+# -----------------------------------------------------------------------------
+chaos-results/
+*.chaos.log
+tc-rules.sh                     # generated tc netem scripts
+
+# -----------------------------------------------------------------------------
+# Profiling
+# -----------------------------------------------------------------------------
+*.profraw
+*.profdata
+cachegrind.out.*
+callgrind.out.*
+massif.out.*
+
+# -----------------------------------------------------------------------------
+# Temporary / scratch
+# -----------------------------------------------------------------------------
+tmp/
+scratch/
+*.tmp
+*.bak
+*.orig
+TODO.local.md                   # personal notes, not project TODOs
